@@ -1,0 +1,29 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="Home_Text">
+  <h1>Welcome to Never Ending Story!</h1>
+  <p>This is a microblog website all about the stories told by YOU.</p>
+  <p>Make an account and create an intriguing story for others to see!</p>
+  <p>Find something you like? Want to add to another story?
+    reply to other stories and expand the tales of the masses!
+  </p>
+
+<h2 class="mb-4">Latest Stories</h2>
+<ul class="list-group">
+{% for post in posts %}
+  <li class="list-group-item">
+    <a href="{{ url_for('stories.post', id=post.id) }}">
+      {{ post.title }}
+    </a>
+    <small class="text-muted d-block">
+      {{ post.created.strftime("%Y-%m-%d %H:%M") }}
+    </small>
+  </li>
+{% endfor %}
+
+</ul>
+
+
+{% endblock content %}

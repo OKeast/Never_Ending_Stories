@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="mt-4">
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <h3 class="card-title">{{ post.title }}</h3>
+
+      <h6 class="text-muted mb-3">
+        Posted by {{ post.author }} · {{ post.created.strftime("%Y-%m-%d %H:%M") }}
+      </h6>
+
+      <p class="card-text" style="white-space: pre-line;">
+        {{ post.body }}
+      </p>
+    </div>
+  </div>
+
+  <div class="buttons">
+    {% if prev_post %}
+      <a class="left-arrow" href="{{ url_for('stories.post', id=prev_post.id) }}">➯</a>
+    {% else %}
+      <a class="left-arrow disabled" href="#" tabindex="-1" aria-disabled="true">➯</a>
+    {% endif %}
+
+    {% if next_post %}
+      <a class="right-arrow" href="{{ url_for('stories.post', id=next_post.id) }}">➯</a>
+    {% else %}
+      <a class="right-arrow disabled" href="#" tabindex="-1" aria-disabled="true">➯</a>
+    {% endif %}
+  </div>
+
+
+  <hr>
+
+  <h5>Comments</h5>
+
+  {% if g.user %}
+    <form method="POST"
+          action="{{ url_for('stories.add_comment', post_id=post.id) }}"
+          class="mb-4">
+
+      <textarea name="body"
+                class="form-control mb-2"
+                rows="3"
+                placeholder="Write a comment..."
+                required></textarea>
+
+      <button class="btn btn-primary btn-sm">
+        Post Comment
+      </button>
+    </form>
+  {% else %}
+    <p>
+      <a href="{{ url_for('auth.login') }}">Log in</a> to join the discussion.
+    </p>
+  {% endif %}
+
+
+  {% for comment in post.comments if not comment.parent %}
+    {% include "stories/_comment.html" %}
+  {% else %}
+    <p class="text-muted">No comments yet.</p>
+  {% endfor %}
+
+</div>
+
+{% endblock %}
